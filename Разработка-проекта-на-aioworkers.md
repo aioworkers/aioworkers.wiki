@@ -35,5 +35,31 @@
         data = await request.read()
         await storage.set('post.save', data)
 
+Для запуска понадобится окружение и пакет aioworkers:
+
+    python3.6 -m venv env
+    . env/bin/activate
+    pip install aioworkers
+
+Теперь можно запустить наш сервис:
+
+    aioworkers aioworkers.net.web -c keeper/config.yaml --port 8080
+
+Сервис запустится и будет готов обслуживать по http на порту 8080. `aioworkers.net.web` это модуль-плагин, привносит в конфигурацию класс для app. Мы можем трансформиоовать наш проект в плагин, для этого потребуется объявить конфиги в модуле `__init__.py`:
+
+    from pathlib import Path
+
+    BASE = Path(__file__).parent
+    configs = (
+        BASE / 'config.yaml',
+    )
+
+Теперь запускать можно так:
+
+    aioworkers aioworkers.net.web keeper --port 8080
+
+Попробуем отправить данные нашему сервису:
+
+    python -c "import urllib.request; urllib.request.urlopen('http://localhost:8080/save', data=b'123')"
 
 {to be continued}
