@@ -45,7 +45,7 @@
 
     aioworkers aioworkers.net.web -c keeper/config.yaml --port 8080
 
-Сервис запустится и будет готов обслуживать по http на порту 8080. `aioworkers.net.web` это модуль-плагин, привносит в конфигурацию класс для app. Мы можем трансформиоовать наш проект в плагин, для этого потребуется объявить конфиги в модуле `__init__.py`:
+Сервис запустится и будет готов обслуживать по http на порту 8080. `aioworkers.net.web` это модуль-плагин, привносит в конфигурацию класс для app. Мы можем трансформировать наш проект в плагин, для этого потребуется объявить конфиги в модуле `__init__.py`:
 
     from pathlib import Path
 
@@ -60,6 +60,8 @@
 
 Попробуем отправить данные нашему сервису:
 
-    python -c "import urllib.request; urllib.request.urlopen('http://localhost:8080/save', data=b'123')"
+    python -c "from urllib.request import urlopen; print(urlopen('http://localhost:8080/save', data=b'123').read())"
+
+
 
 {to be continued}
